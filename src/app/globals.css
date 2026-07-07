@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+
+  --color-mint: #4ade80;
+  --color-gold: #f5b942;
+  --color-gold-soft: #fbe6b3;
+
+  --color-brand: #0f9d63;
+  --color-brand-dark: #0a7a4d;
+
+  --radius-xl2: 1.75rem;
+}
+
+:root {
+  --bg: #f4f7f5;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --card-2: #ffffff;
+  --text: #0f172a;
+  --text-soft: #64748b;
+  --border: rgba(15, 23, 42, 0.07);
+  --ring: rgba(16, 185, 129, 0.18);
+  --glass: rgba(255, 255, 255, 0.65);
+  --shadow: 0 18px 45px -20px rgba(6, 78, 59, 0.28);
+}
+
+.dark {
+  --bg: #06110d;
+  --bg-soft: #0b1b15;
+  --card: #0f231b;
+  --card-2: #10271e;
+  --text: #ecfdf5;
+  --text-soft: #8fb3a3;
+  --border: rgba(255, 255, 255, 0.07);
+  --ring: rgba(16, 185, 129, 0.25);
+  --glass: rgba(15, 35, 27, 0.6);
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@layer utilities {
+  .bg-app {
+    background: var(--bg);
+  }
+  .text-main {
+    color: var(--text);
+  }
+  .text-soft {
+    color: var(--text-soft);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .card-flat {
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border);
+  }
+  .border-soft {
+    border-color: var(--border);
+  }
+  .brand-gradient {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 45%, #047857 100%);
+  }
+  .brand-gradient-soft {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(5, 150, 105, 0.08));
+  }
+  .gold-gradient {
+    background: linear-gradient(135deg, #fbe6b3 0%, #f5b942 100%);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #34d399, #059669);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
